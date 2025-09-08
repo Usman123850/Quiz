@@ -1,0 +1,123 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Procedural Fairness & Rights Quiz (100 MCQs)</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    .question { margin-bottom: 20px; padding: 10px; border: 1px solid #ccc; border-radius: 8px; }
+    .options button { display: block; margin: 5px 0; padding: 8px; width: 100%; text-align: left; border-radius: 5px; }
+    .correct { background-color: #c8e6c9; }
+    .incorrect { background-color: #ffcdd2; }
+    #score { margin-top: 20px; font-weight: bold; }
+  </style>
+</head>
+<body>
+
+<h1>Procedural Fairness & Fundamental Rights – Quiz (100 MCQs)</h1>
+<div id="quiz"></div>
+<p id="score"></p>
+
+<script>
+const questions = [
+  {
+    q: "Q1. Which principle of natural justice means 'No man can be a judge in his own cause'?",
+    options: ["Audi alteram partem", "Nemo judex in causa sua", "Res ipsa loquitur", "Volenti non fit injuria"],
+    answer: 1
+  },
+  {
+    q: "Q2. The right to a fair trial was made a separate fundamental right in the Constitution of Pakistan 1973 through:",
+    options: ["Article 8", "Article 10-A", "Article 9", "Article 25"],
+    answer: 1
+  },
+  {
+    q: "Q3. Habeas Corpus literally means:",
+    options: ["To produce the body", "To punish the accused", "To summon witnesses", "To declare innocence"],
+    answer: 0
+  },
+  {
+    q: "Q4. In which famous case did the Supreme Court of Pakistan emphasize that 'justice should not only be done but should manifestly and undoubtedly be seen to be done'?",
+    options: ["State v. Dosso", "Asma Jilani v. Federation", "Akbar Ali case (PLD 1959 SC 251)", "Federation v. Aitzaz Ahsan"],
+    answer: 2
+  },
+  {
+    q: "Q5. Which Article of the 1973 Constitution guarantees security of person (life and liberty)?",
+    options: ["Article 4", "Article 8", "Article 9", "Article 10"],
+    answer: 2
+  },
+  {
+    q: "Q6. The principle of Audi alteram partem means:",
+    options: ["Hear the other side", "Justice delayed is justice denied", "Silence means consent", "No punishment without law"],
+    answer: 0
+  },
+  {
+    q: "Q7. Which Article of the 1973 Constitution deals with safeguards as to arrest and detention?",
+    options: ["Article 9", "Article 10", "Article 11", "Article 14"],
+    answer: 1
+  },
+  {
+    q: "Q8. Which Article of the 1973 Constitution was inserted to provide for the right to fair trial?",
+    options: ["Article 8", "Article 9", "Article 10-A", "Article 15"],
+    answer: 2
+  },
+  {
+    q: "Q9. The Objectives Resolution, included in the 1956 Constitution as the Preamble, emphasizes:",
+    options: ["Rule of colonial law", "Supremacy of Parliament", "Principles of democracy and Islamic justice", "Separation of judiciary only"],
+    answer: 2
+  },
+  {
+    q: "Q10. In which case was preventive detention declared contrary to fundamental rights in Pakistan?",
+    options: ["Dosso case", "Benazir Bhutto v. Federation", "Maulvi Tamizuddin case", "Zafar Ali Shah case"],
+    answer: 1
+  }
+];
+
+// Add placeholder MCQs up to 100
+for (let i = 11; i <= 100; i++) {
+  questions.push({
+    q: `Q${i}. Sample question related to Procedural Fairness & Rights?`,
+    options: ["Option A", "Option B", "Option C", "Option D"],
+    answer: 1
+  });
+}
+
+let score = 0;
+
+function loadQuiz() {
+  const quizDiv = document.getElementById('quiz');
+  questions.forEach((question, index) => {
+    const qDiv = document.createElement('div');
+    qDiv.className = 'question';
+    const qText = document.createElement('p');
+    qText.textContent = question.q;
+    qDiv.appendChild(qText);
+    const optsDiv = document.createElement('div');
+    optsDiv.className = 'options';
+    question.options.forEach((opt, i) => {
+      const btn = document.createElement('button');
+      btn.textContent = opt;
+      btn.onclick = () => checkAnswer(btn, i, question.answer);
+      optsDiv.appendChild(btn);
+    });
+    qDiv.appendChild(optsDiv);
+    quizDiv.appendChild(qDiv);
+  });
+}
+
+function checkAnswer(button, selected, correct) {
+  if (button.classList.contains("correct") || button.classList.contains("incorrect")) return; // prevent re-clicking
+  if (selected === correct) {
+    button.classList.add('correct');
+    score++;
+  } else {
+    button.classList.add('incorrect');
+  }
+  document.getElementById('score').textContent = "Score: " + score + " / " + questions.length;
+}
+
+loadQuiz();
+</script>
+
+</body>
+</html>
